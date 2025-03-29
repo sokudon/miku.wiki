@@ -153,7 +153,7 @@
     * `DD Mon YYYY HH TZ` (例: `29 Mar 2025 15 +0900`)
     * `DD Mon YYYY TZ` (例: `29 Mar 2025 UTC`)
 * **区切り文字違い/ローカル:**
-    * `YYYY/MM/DD HH:MM TZ` (例: `2025/03/29 15:00 JST`)　※
+    * `YYYY/MM/DD HH:MM TZ` (例: `2025/03/29 15:00 JST`)　※UU とTZ拡張あり
     * `YYYY-MM-DD HH:MM TZ` (例: `2025-03-29 15:00 PST`)
     * `YYYY/MM/DD HH:MM:SS` (ローカル時刻として解釈)
     * `YYYY-MM-DD HH:MM` (ローカル時刻として解釈)
@@ -164,8 +164,10 @@
 
 * `+HHMM` or `-HHMM` (例: `+0900`, `-0800`)
 * `Z` (UTC)
-* タイムゾーン略称 (例: `JST`, `PST`, `PDT`, `UTC`, `GMT`) - スクリプト内部のテーブルまたはTZ Databaseの情報に基づいて解釈されます。
-ACDT** +1030
+* `UU`  WorldTime UTC+-??オフセットの値
+* `useTZ`, `TZ`, `LA` (内部で使用): 設定された`TIMEZONE` (`America/Los_Angeles`など) として解釈するための特殊な指示子。入力例: `2025-03-10 03:00 useTZ` 
+* タイムゾーン略称 (例: `JST`, `PST`, `PDT`, `UTC`, `GMT`) - スクリプト内部のテーブルまたはTZ Databaseの情報に基づいて解釈されます。一部小文字かぶるので
+* **ACDT** +1030
 * **ACST** +0930
 * **AEDT** +1100
 * **AEST** +1000
@@ -237,8 +239,6 @@ ACDT** +1030
 * **WIB** +0700
 * **WIT** +0900
 * **WITA** +0800
-
-* `useTZ`, `TZ`, `LA` (内部で使用): 設定された`TIMEZONE` (`America/Los_Angeles`など) として解釈するための特殊な指示子。入力例: `2025-03-10 03:00 useTZ`
 
 **注意:** タイムゾーン指定がない場合は、OSのローカルタイムゾーンとして解釈される可能性があります。曖昧さを避けるため、ISO 8601形式でのUTCオフセット指定 (`+HH:MM` or `Z`) または、信頼できるタイムゾーン略称 (`JST`, `PST`/`PDT`) の使用を推奨します。IANA名 (`Asia/Tokyo`) を直接入力する形式は現在サポートされていないようです。代わりに`TIMEZONE`設定を使用してください。
 
